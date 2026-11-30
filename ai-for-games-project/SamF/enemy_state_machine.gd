@@ -23,8 +23,16 @@ func _process(delta: float) -> void:
 			current_state = EnemyAttackState.new()
 		
 		if current_state is EnemyAttackState and enemy.line_of_sight.player_seen == false:
+			current_state = EnemySearchState.new()
+		time = 0
+		
+		if current_state is EnemySearchState and enemy.line_of_sight.player_seen == false and time == 2:
 			current_state = EnemyIdleState.new()
-
+		
+		if current_state is EnemySearchState and enemy.line_of_sight.player_seen == true and time == 2:
+			current_state = EnemyAttackState.new()
+			
+		
 		
 		
 		if enemy.enemyHP == 0:

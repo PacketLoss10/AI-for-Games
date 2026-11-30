@@ -1,6 +1,8 @@
 class_name EnemyIdleState
 extends EnemyState
 
+var time = 0
+
 func transition_to_attack() -> bool:
 	return true
 	
@@ -15,7 +17,12 @@ func on_exit_state() -> void:
 
 
 func process_state(delta: float) -> void:
+	time =+ delta
+	if time == 2:
+		time = 0
+		pass
 	# wait two seconds
+	
 	# move to random location
 	pass
 
