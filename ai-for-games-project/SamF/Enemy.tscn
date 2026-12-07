@@ -4,6 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://3g37od2eh0rr" path="res://SamF/Jird.png" id="2_y3lw3"]
 [ext_resource type="Script" uid="uid://hpj48w7iudym" path="res://SamF/enemy_state_machine.gd" id="3_y3lw3"]
 [ext_resource type="PackedScene" uid="uid://bio2omgapu4lg" path="res://SamF/EnemySight.tscn" id="4_twdqs"]
+[ext_resource type="Script" uid="uid://bodc50cbfgueh" path="res://SamF/search_state.gd" id="4_xbbbx"]
+[ext_resource type="Script" uid="uid://cgy88rj02krin" path="res://SamF/dead_state.gd" id="5_1p1dp"]
+[ext_resource type="Script" uid="uid://o52eh0i577ye" path="res://SamF/attack_state.gd" id="6_2ntkh"]
+[ext_resource type="Script" uid="uid://b2room3o1mcax" path="res://SamF/idle_state.gd" id="7_l8o8s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jpsli"]
 size = Vector2(564, 408)
@@ -20,6 +24,18 @@ texture = ExtResource("2_y3lw3")
 [node name="StateMachine" type="Node" parent="." unique_id=141615625]
 unique_name_in_owner = true
 script = ExtResource("3_y3lw3")
+
+[node name="Search" type="Node" parent="StateMachine" unique_id=1831375314]
+script = ExtResource("4_xbbbx")
+
+[node name="Dead" type="Node" parent="StateMachine" unique_id=334212064]
+script = ExtResource("5_1p1dp")
+
+[node name="Attack" type="Node" parent="StateMachine" unique_id=1527765065]
+script = ExtResource("6_2ntkh")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1629693848]
+script = ExtResource("7_l8o8s")
 
 [node name="EnemySight" parent="." unique_id=2077338764 instance=ExtResource("4_twdqs")]
 unique_name_in_owner = true

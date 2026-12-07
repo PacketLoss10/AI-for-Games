@@ -3,10 +3,12 @@ extends EnemyState
 
 
 var time = 0
+var enemy: Enemy
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	enemy = get_signal(GetEnemy)
 	pass # Replace with function body.
 
 

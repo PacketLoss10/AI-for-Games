@@ -19,6 +19,7 @@ func on_exit_state() -> void:
 func process_state(delta: float) -> void:
 	time =+ delta
 	if time == 2:
+		#pathfinding
 		time = 0
 		pass
 	# wait two seconds

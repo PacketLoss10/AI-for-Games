@@ -1,4 +1,7 @@
 class_name EnemyState
+extends Node
+
+signal GetEnemy()
 
 var transitions: Array[Callable]
 

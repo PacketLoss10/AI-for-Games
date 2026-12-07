@@ -10,6 +10,13 @@ func _ready() -> void:
 		push_error("parent of state machine is not enemy")
 		return
 	current_state = EnemyIdleState.new()
+	for child in get_children():
+		if child is not EnemyState:
+			continue
+		child.GetEnemy.connect(getEnemy())
+
+func getEnemy() -> Enemy:
+	return enemy
 
 func _process(delta: float) -> void:
 	
@@ -24,7 +31,6 @@ func _process(delta: float) -> void:
 		
 		if current_state is EnemyAttackState and enemy.line_of_sight.player_seen == false:
 			current_state = EnemySearchState.new()
-		time = 0
 		
 		if current_state is EnemySearchState and enemy.line_of_sight.player_seen == false and time == 2:
 			current_state = EnemyIdleState.new()
